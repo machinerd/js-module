@@ -44,10 +44,12 @@ import { CustomHeading } from '@machinerd/js-module/editor/nodes/custom-heading'
 import { Align } from '@machinerd/js-module/editor/extensions/align';
 ```
 
-이미지 노드에 호스트 메뉴를 붙이려면 `plugins`에 컴포넌트를 넣습니다. `NodeSize` / `NodeResizer`는 기본 플러그인이라 같이 넣지 않아도 됩니다. 크기 입력의 최소·최댓값은 `size`로 넘기고, `plugins`에 `nodeSize()`를 또 넣으면 오버레이가 두 번 뜹니다. 메뉴는 NodeView 안에서 렌더되고, `useNodeView()`로 `updateAttributes` / `node` / `deleteNode`를 씁니다.
+이미지 노드의 크기 입력·리사이즈·호스트 메뉴는 기본으로 붙지 않습니다. `mediaset()`으로 노드를 넣은 뒤 `plugins()`에 넘기거나, `configure`의 `plugins`에 넣습니다. 크기 제한은 `nodeSize({ maxWidth })`로 넘깁니다. 프레임은 `frame(노드명, false)`로 끌 수 있습니다. 메뉴는 NodeView 안에서 렌더되고, `useNodeView()`로 `updateAttributes` / `node` / `deleteNode`를 씁니다.
 
 ```js
 import { MenuWrapper, useNodeView } from '@machinerd/js-module/editor/nodes/menu-wrapper';
+import { nodeSize } from '@machinerd/js-module/editor/nodes/node-size';
+import { NodeResizerPlugin } from '@machinerd/js-module/editor/nodes/node-resize';
 import type { SubsetImageAttrs } from '@machinerd/js-module/editor/nodes/subset-image';
 
 function ImageMenu() {
@@ -64,13 +66,22 @@ function ImageMenu() {
   );
 }
 
-new Loader().mediaset({
-  subsetImage: {
-    size: { maxWidth: 829 },
-    plugins: [ImageMenu],
-  },
-  basicImage: { plugins: [ImageMenu] },
-});
+new Loader()
+  .mediaset()
+  .plugins('imageNode', [
+    nodeSize({ maxWidth: 829 }),
+    NodeResizerPlugin,
+    ImageMenu,
+  ])
+  .init();
+```
+
+붙여넣기 이미지는 `otherset`으로 넣습니다. 업로드 구현은 `upload`로 넘깁니다.
+
+```js
+import { PastedImage } from '@machinerd/js-module/editor/nodes/pasted-image';
+
+loader.otherset([PastedImage.configure({ upload })]);
 ```
 
 | 엔트리 | 내용 |
@@ -82,9 +93,10 @@ new Loader().mediaset({
 | `@machinerd/js-module/editor/nodes/table` | `Table`, `TableRow`, `TableCell`, `TableHeader` |
 | `@machinerd/js-module/editor/nodes/tabs` | `Tabs`, `TabTitle`, `TabContent` |
 | `@machinerd/js-module/editor/nodes/menu-wrapper` | `MenuWrapper`, `useNodeView` |
-| `@machinerd/js-module/editor/nodes/node-view-context` | `useNodeView`, `PluginNodeView`, `withNodeViewChrome` |
-| `@machinerd/js-module/editor/nodes/node-resize` | `NodeResizer`, `NodeResizerPlugin` |
+| `@machinerd/js-module/editor/nodes/node-view-context` | `PluginNode`, `PluginNodeView`, `createPluginNodeView`, `useNodeView` |
+| `@machinerd/js-module/editor/nodes/node-resize` | `NodeResizer`, `NodeResizerPlugin`, `nodeResizer` |
 | `@machinerd/js-module/editor/nodes/node-size` | `NodeSize`, `NodeSizePlugin`, `nodeSize` |
+| `@machinerd/js-module/editor/nodes/pasted-image` | `PastedImage`, `createPastedImageExtension` |
 | `@machinerd/js-module/editor/extensions/align` | `Align` |
 | `@machinerd/js-module/editor/extensions/table-resize` | `TableResize` |
 | `@machinerd/js-module/editor/extensions/table-controls` | `TableControls` |
@@ -108,7 +120,7 @@ new Loader().mediaset({
 | `@dnd-kit/utilities` | `^3.0.0` | 아니오 | `ui/dnd`, video/source/file/series/sns/image-list 필드 |
 | `embla-carousel` | `^8.0.0` | 아니오 | `ui/carousel` |
 | `embla-carousel-react` | `^8.0.0` | 아니오 | `ui/carousel` |
-| `motion` | `^13.0.0` | 아니오 | `ui/motion-dialog`, `ui/radius-handler` |
+| `motion` | `^12.0.0` 또는 `^13.0.0` | 아니오 | `ui/motion-dialog`, `ui/radius-handler` |
 | `notistack` | `^3.0.0` | 아니오 | `hooks/use-snackbar`, `providers/noti-stack` |
 | `react-dropzone` | `>=14.0.0 <21.0.0` | 아니오 | `ui/admin/dropzone-field` |
 | `react-hook-form` | `^7.0.0` | 아니오 | `ui/admin/with-extra-field`, `hooks/use-form-util` |
