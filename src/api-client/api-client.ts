@@ -11,25 +11,26 @@ export interface ApiConfig {
    * 인증 쿠키 이름. 환경마다 다르다 (예: 운영 `__Secure-komc_at`, 스테이징 `__Secure-komc-stg_at`).
    * 지정하지 않으면 예전 이름(`access`)을 쓴다.
    */
-  authCookieName?: string;
+  accessTokenCookieName?: string;
 }
 
 /** 이전에 쓰던 인증 쿠키 이름. 전환 기간에는 새 이름이 없을 때 이 쿠키도 읽고 지운다. */
-export const LEGACY_AUTH_COOKIE_NAME = 'access';
+export const LEGACY_ACCESS_TOKEN_COOKIE_NAME = 'access';
 
 export default class ApiClient {
   readonly auth: Auth;
   readonly api: Api;
   readonly media: Media;
 
-  readonly authCookieName: string;
+  readonly accessTokenCookieName: string;
 
   constructor(config: ApiConfig) {
-    this.authCookieName = config.authCookieName || LEGACY_AUTH_COOKIE_NAME;
+    this.accessTokenCookieName =
+      config.accessTokenCookieName || LEGACY_ACCESS_TOKEN_COOKIE_NAME;
     const ctx: ApiClientContext = {
       apiEndpoint: config.apiEndpoint,
       cdnEndpoint: config.cdnEndpoint,
-      authCookieNames: this.authCookieNames(),
+      accessTokenCookieNames: this.accessTokenCookieNames(),
       getToken: () => this.getToken(),
       getBearer: () => this.getBearer(),
     };
@@ -40,10 +41,10 @@ export default class ApiClient {
   }
 
   /** 읽고 지울 인증 쿠키 이름들. 새 이름이 먼저, 전환 기간에는 예전 이름도 포함한다. */
-  authCookieNames(): string[] {
-    return this.authCookieName === LEGACY_AUTH_COOKIE_NAME
-      ? [LEGACY_AUTH_COOKIE_NAME]
-      : [this.authCookieName, LEGACY_AUTH_COOKIE_NAME];
+  accessTokenCookieNames(): string[] {
+    return this.accessTokenCookieName === LEGACY_ACCESS_TOKEN_COOKIE_NAME
+      ? [LEGACY_ACCESS_TOKEN_COOKIE_NAME]
+      : [this.accessTokenCookieName, LEGACY_ACCESS_TOKEN_COOKIE_NAME];
   }
 
   /**
@@ -52,7 +53,7 @@ export default class ApiClient {
    * 쿠키가 HttpOnly 로 바뀌면 항상 undefined 를 돌려준다.
    */
   getToken() {
-    for (const name of this.authCookieNames()) {
+    for (const name of this.accessTokenCookieNames()) {
       const token = Cookies.get(name);
       if (token) return token;
     }

@@ -34,7 +34,7 @@ export class Auth {
     if (window.location.hostname !== 'localhost') {
       cookieOption.domain = domain;
     }
-    for (const name of this.ctx.authCookieNames) {
+    for (const name of this.ctx.accessTokenCookieNames) {
       Cookies.remove(name, cookieOption);
     }
 
