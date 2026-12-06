@@ -84,7 +84,6 @@ export class Media {
     return fetch(`${this.ctx.apiEndpoint}/upload/presign?${queryString}`, {
       signal,
       credentials: 'include',
-      headers: { Authorization: this.ctx.getBearer() },
     });
   }
 

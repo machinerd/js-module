@@ -102,9 +102,8 @@ async function sourceToBlob(
     throw new Error('Unsupported image URL.');
   }
 
+  // 같은 출처의 Next.js API 라우트로 보내므로 인증 쿠키가 자동 전송된다. 라우트가 쿠키를 읽어 rest 로 전달한다.
   const headers = new Headers();
-  const token = options.api.getToken();
-  if (token) headers.set('Authorization', `Bearer ${token}`);
   headers.set('Content-Type', 'application/json');
   const response = await fetch(
     options.importEndpoint ?? '/api/editor/import-image',
