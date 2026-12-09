@@ -12,6 +12,12 @@ RUN corepack enable && corepack prepare pnpm@10.25.0 --activate
 # oh my zsh 설치
 RUN wget https://github.com/robbyrussell/oh-my-zsh/raw/master/tools/install.sh -O - | zsh || true
 
+# terraform 설치 (infra/ 적용용). AWS 자격 증명은 이미지에 넣지 않고 실행할 때 ~/.aws 를 마운트한다.
+RUN curl -fsSL https://apt.releases.hashicorp.com/gpg | gpg --dearmor -o /usr/share/keyrings/hashicorp.gpg \
+  && echo "deb [signed-by=/usr/share/keyrings/hashicorp.gpg] https://apt.releases.hashicorp.com $(. /etc/os-release && echo $VERSION_CODENAME) main" > /etc/apt/sources.list.d/hashicorp.list \
+  && apt update && apt install -y terraform \
+  && terraform -version
+
 WORKDIR /app/js-module
 
 # 파이프라인이 넘긴 소스(트리거된 커밋, .git 포함)를 그대로 넣는다. 빌드에 GitHub 토큰을 쓰지 않는다.
