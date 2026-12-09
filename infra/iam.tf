@@ -81,14 +81,9 @@ resource "aws_iam_role_policy" "codebuild_arm_base" {
         Resource = "arn:aws:s3:::${var.artifact_bucket}/*"
       },
       {
-        Effect = "Allow"
-        Action = [
-          "ssm:GetParameter",
-          "ssm:GetParameters"
-        ]
-        Resource = [
-          "arn:aws:ssm:ap-northeast-2:401965576390:parameter${var.github_pat_ssm_path}"
-        ]
+        Effect   = "Allow"
+        Action   = ["codestar-connections:UseConnection"]
+        Resource = var.codestar_connection_arn
       }
     ]
   })
@@ -120,14 +115,9 @@ resource "aws_iam_role_policy" "codebuild_amd_base" {
         Resource = "arn:aws:s3:::${var.artifact_bucket}/*"
       },
       {
-        Effect = "Allow"
-        Action = [
-          "ssm:GetParameter",
-          "ssm:GetParameters"
-        ]
-        Resource = [
-          "arn:aws:ssm:ap-northeast-2:401965576390:parameter${var.github_pat_ssm_path}"
-        ]
+        Effect   = "Allow"
+        Action   = ["codestar-connections:UseConnection"]
+        Resource = var.codestar_connection_arn
       }
     ]
   })

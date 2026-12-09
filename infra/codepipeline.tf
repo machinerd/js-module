@@ -22,7 +22,7 @@ resource "aws_codepipeline" "main" {
         ConnectionArn        = var.codestar_connection_arn
         FullRepositoryId     = "${var.github_owner}/${var.github_repo}"
         BranchName           = var.github_branch
-        OutputArtifactFormat = "CODE_ZIP"
+        OutputArtifactFormat = "CODEBUILD_CLONE_REF"
         DetectChanges        = "true"
       }
     }
