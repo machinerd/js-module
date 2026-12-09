@@ -18,11 +18,6 @@ variable "github_owner" {
   default     = "machinerd"
 }
 
-variable "github_pat_ssm_path" {
-  description = "SSM Parameter Store path for GITHUB_PAT"
-  default     = "/codebuild/github_pat"
-}
-
 variable "github_branch" {
   type    = string
   default = "main"

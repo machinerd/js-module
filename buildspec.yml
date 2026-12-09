@@ -26,7 +26,7 @@ phases:
         fi
       - |
           echo Build for Dev;
-          docker build -t dev --build-arg GITHUB_PAT=${GITHUB_PAT} -f ./Dockerfile.dev . ;
+          docker build -t dev -f ./Dockerfile.dev . ;
           docker tag dev $REPO_URL:dev-$ARCH ;
           docker push $REPO_URL:dev-$ARCH ;
   post_build:

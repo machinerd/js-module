@@ -21,12 +21,6 @@ resource "aws_codebuild_project" "arm" {
       name  = "APP_NAME"
       value = "js-module"
     }
-
-    environment_variable {
-      name  = "GITHUB_PAT"
-      value = var.github_pat_ssm_path
-      type  = "PARAMETER_STORE"
-    }
   }
 
   source {
@@ -63,12 +57,6 @@ resource "aws_codebuild_project" "amd" {
     environment_variable {
       name  = "APP_NAME"
       value = "js-module"
-    }
-
-    environment_variable {
-      name  = "GITHUB_PAT"
-      value = var.github_pat_ssm_path
-      type  = "PARAMETER_STORE"
     }
   }
 
