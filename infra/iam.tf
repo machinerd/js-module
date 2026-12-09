@@ -204,3 +204,18 @@ resource "aws_iam_role_policy" "codepipeline_policy" {
     ]
   })
 }
+
+# Source 출력 형식이 CODEBUILD_CLONE_REF 라 deploy 단계도 GitHub 연결로 소스를 직접 받는다.
+resource "aws_iam_role_policy" "codebuild_deploy_connection" {
+  name = "codestar-connection-use"
+  role = aws_iam_role.codebuild_deploy.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["codestar-connections:UseConnection"]
+      Resource = var.codestar_connection_arn
+    }]
+  })
+}
