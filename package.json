@@ -1,6 +1,6 @@
 {
   "name": "@machinerd/js-module",
-  "version": "0.16.1",
+  "version": "0.17.0",
   "type": "module",
   "description": "",
   "main": "dist/index.mjs",

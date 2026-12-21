@@ -12,10 +12,10 @@ export function ApiClientProvider({
   children: React.ReactNode;
   config: ApiConfig;
 }) {
-  const { apiEndpoint, cdnEndpoint, accessTokenCookieName } = config;
+  const { apiEndpoint, cdnEndpoint } = config;
   const apiClient = useMemo(
-    () => new ApiClient({ apiEndpoint, cdnEndpoint, accessTokenCookieName }),
-    [apiEndpoint, cdnEndpoint, accessTokenCookieName],
+    () => new ApiClient({ apiEndpoint, cdnEndpoint }),
+    [apiEndpoint, cdnEndpoint],
   );
 
   return (

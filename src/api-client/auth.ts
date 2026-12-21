@@ -1,4 +1,3 @@
-import Cookies from 'js-cookie';
 import type { ApiClientContext } from './context';
 
 export class Auth {
@@ -17,25 +16,18 @@ export class Auth {
   }
 
   /**
-   * 로그아웃. 서버(/auth/logout)에서 인증 쿠키를 지운 뒤 path 로 이동한다.
-   * 서버 호출이 실패해도 브라우저에서 지울 수 있는 쿠키는 지운다.
+   * 로그아웃. 인증 쿠키는 HttpOnly 라 서버(/auth/logout)가 지운다. 그 뒤 path 로 이동한다.
+   * @param domain 쓰지 않는다. 예전 호출(`logout('/', '.komachine.com')`)과 맞추려고 남겨 둔다.
    */
-  async logout(path = '/', domain = '.komachine.com') {
+  async logout(path = '/', domain?: string) {
+    void domain;
     try {
       await fetch(`${this.ctx.apiEndpoint}/auth/logout`, {
         method: 'POST',
         credentials: 'include',
       });
     } catch {
-      // 네트워크 오류여도 아래에서 쿠키를 지우고 이동한다.
-    }
-
-    const cookieOption: { path: string; domain?: string } = { path: '/' };
-    if (window.location.hostname !== 'localhost') {
-      cookieOption.domain = domain;
-    }
-    for (const name of this.ctx.accessTokenCookieNames) {
-      Cookies.remove(name, cookieOption);
+      // 네트워크 오류여도 이동한다.
     }
 
     window.location.href = path;
